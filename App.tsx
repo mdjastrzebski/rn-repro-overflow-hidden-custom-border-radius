@@ -1,44 +1,55 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <SafeAreaView style={styles.container}>
+        <View style={[styles.item, styles.borderFull]}>
+          <Text style={[styles.text, styles.background]}>
+            Full Border - Background
+          </Text>
+        </View>
+        <View style={[styles.item, styles.borderPartial]}>
+          <Text style={[styles.text, styles.background]}>
+            Partial Border - Background
+          </Text>
+        </View>
+        <View style={[styles.item, styles.borderFull]}>
+          <Text style={styles.text}>Full Border - No background</Text>
+        </View>
+        <View style={[styles.item, styles.borderPartial]}>
+          <Text style={styles.text}>Partial Border - No background</Text>
+        </View>
+      </SafeAreaView>
     </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    padding: 20,
+    rowGap: 20,
+  },
+  item: {
+    overflow: 'hidden',
+    borderWidth: 2,
+    borderColor: 'black',
+  },
+  borderFull: {
+    borderRadius: 36,
+  },
+  borderPartial: {
+    borderTopLeftRadius: 36,
+    borderTopRightRadius: 36,
+    borderBottomLeftRadius: 36,
+  },
+  text: {
+    fontSize: 16,
+    padding: 20,
+  },
+  background: {
+    backgroundColor: 'lightblue',
   },
 });
 
